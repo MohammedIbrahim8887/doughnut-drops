@@ -7,6 +7,7 @@
  * if a new type is added to SectionContent without a matching case, tsc errors.
  */
 
+import { Suspense } from "react"
 import type { SectionContent } from "@/content/schema"
 import { MarqueeSection } from "./marquee-section"
 import { HeroSection } from "./hero-section"
@@ -59,9 +60,17 @@ export function SectionRenderer({ section }: SectionRendererProps) {
     case "finalCta":
       return <FinalCtaSection content={section} />
     case "typeform":
-      return <TypeformSection content={section} />
+      return (
+        <Suspense fallback={null}>
+          <TypeformSection content={section} />
+        </Suspense>
+      )
     case "calendly":
-      return <CalendlySection content={section} />
+      return (
+        <Suspense fallback={null}>
+          <CalendlySection content={section} />
+        </Suspense>
+      )
     default: {
       // Exhaustiveness check: this line errors if a new union member has no case
       const _exhaustive: never = section
